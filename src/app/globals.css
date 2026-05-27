@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 93%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 220 14% 93%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 172 66% 50%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 88%;
+    --input: 220 13% 88%;
+    --ring: 262 83% 58%;
+    --radius: 0.75rem;
+
+    /* Custom */
+    --sidebar-bg: 222 47% 8%;
+    --sidebar-text: 210 40% 88%;
+    --gradient-1: #7c3aed;
+    --gradient-2: #2dd4bf;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Sidebar */
+.sidebar {
+  background: hsl(var(--sidebar-bg));
+  color: hsl(var(--sidebar-text));
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--gradient-1), var(--gradient-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Platform badges */
+.platform-instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+.platform-facebook { background: #1877F2; }
+.platform-twitter { background: #000000; }
+.platform-tiktok { background: #010101; }
+.platform-linkedin { background: #0A66C2; }
+.platform-youtube { background: #FF0000; }
+
+/* Post status */
+.status-draft { @apply bg-gray-100 text-gray-600; }
+.status-scheduled { @apply bg-blue-100 text-blue-700; }
+.status-publishing { @apply bg-yellow-100 text-yellow-700; }
+.status-published { @apply bg-green-100 text-green-700; }
+.status-failed { @apply bg-red-100 text-red-700; }
+
+/* FullCalendar overrides */
+.fc .fc-toolbar-title {
+  font-family: var(--font-syne);
+  font-size: 1.1rem !important;
+  font-weight: 700;
+}
+.fc .fc-button {
+  background: hsl(var(--primary)) !important;
+  border-color: hsl(var(--primary)) !important;
+  border-radius: 0.5rem !important;
+  font-family: var(--font-plus-jakarta) !important;
+  font-size: 0.8rem !important;
+  padding: 0.3rem 0.75rem !important;
+}
+.fc .fc-button:hover {
+  opacity: 0.9;
+}
+.fc .fc-daygrid-event {
+  border-radius: 6px !important;
+  font-size: 0.75rem !important;
+  padding: 2px 6px !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: hsl(var(--border)); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: hsl(var(--muted-foreground)); }
+
+/* Animations */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, hsl(var(--muted)) 25%, hsl(var(--border)) 50%, hsl(var(--muted)) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
